@@ -1,16 +1,16 @@
-
 package com.antiaiguard
 
 import android.app.Activity
-import android.os.Bundle
+import android.net.VpnService
 import android.content.Intent
+import android.os.Bundle
 import android.graphics.Color
-import android.net.Uri
-import android.provider.Settings
 import android.view.Gravity
 import android.widget.*
 
 class MainActivity : Activity() {
+
+    private val vpnRequestCode = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,32 +36,52 @@ class MainActivity : Activity() {
         layout.addView(subtitle)
 
         val status = TextView(this)
-        status.text = "APP STATUS: READY"
-        status.textSize = 18f
-        status.setTextColor(Color.GREEN)
-        status.setPadding(0, 50, 0, 30)
+        status.text = "PROTECTION: NOT CONNECTED"
+        status.textSize = 16f
+        status.setTextColor(Color.YELLOW)
+        status.setPadding(0, 45, 0, 30)
         layout.addView(status)
 
         val button = Button(this)
-        button.text = "AI Permission Settings"
+        button.text = "START VPN PROTECTION"
 
         button.setOnClickListener {
-            val intent = Intent(
-                Settings.ACTION_APPLICATION_DETAILS_SETTINGS
-            )
-            intent.data = Uri.parse("package:$packageName")
-            startActivity(intent)
+            val intent = VpnService.prepare(this)
+
+            if (intent != null) {
+                startActivityForResult(intent, vpnRequestCode)
+            } else {
+                startGuardVpn()
+            }
         }
 
         layout.addView(button)
 
         val info = TextView(this)
-        info.text = "Manage your app permissions safely."
+        info.text = "VPN permission is required to start protection."
         info.textSize = 14f
         info.setTextColor(Color.LTGRAY)
         info.gravity = Gravity.CENTER
         layout.addView(info)
 
         setContentView(layout)
+    }
+
+    private fun startGuardVpn() {
+        val intent = Intent(this, GuardVpnService::class.java)
+        startService(intent)
+    }
+
+    override fun onActivityResult(
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?
+    ) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == vpnRequestCode &&
+            resultCode == RESULT_OK) {
+            startGuardVpn()
+        }
     }
 }

@@ -1,8 +1,12 @@
+
 package com.antiaiguard
 
 import android.app.Activity
 import android.os.Bundle
+import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
+import android.provider.Settings
 import android.view.Gravity
 import android.widget.*
 
@@ -13,11 +17,12 @@ class MainActivity : Activity() {
 
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
+        layout.gravity = Gravity.CENTER
         layout.setPadding(35, 50, 35, 35)
-        layout.setBackgroundColor(Color.rgb(9, 24, 43))
+        layout.setBackgroundColor(Color.rgb(12, 18, 30))
 
         val title = TextView(this)
-        title.text = "🛡 ANTI-AI GUARD"
+        title.text = "🛡️ ANTI-AI GUARD"
         title.textSize = 27f
         title.setTextColor(Color.WHITE)
         title.gravity = Gravity.CENTER
@@ -31,7 +36,7 @@ class MainActivity : Activity() {
         layout.addView(subtitle)
 
         val status = TextView(this)
-        status.text = "PROTECTION STATUS: READY"
+        status.text = "APP STATUS: READY"
         status.textSize = 18f
         status.setTextColor(Color.GREEN)
         status.setPadding(0, 50, 0, 30)
@@ -41,10 +46,21 @@ class MainActivity : Activity() {
         button.text = "AI Permission Settings"
 
         button.setOnClickListener {
-            status.text = "Permission settings coming soon"
+            val intent = Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+            )
+            intent.data = Uri.parse("package:$packageName")
+            startActivity(intent)
         }
 
         layout.addView(button)
+
+        val info = TextView(this)
+        info.text = "Manage your app permissions safely."
+        info.textSize = 14f
+        info.setTextColor(Color.LTGRAY)
+        info.gravity = Gravity.CENTER
+        layout.addView(info)
 
         setContentView(layout)
     }

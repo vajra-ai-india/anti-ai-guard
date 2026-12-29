@@ -11,14 +11,12 @@ class GuardVpnService : VpnService() {
         flags: Int,
         startId: Int
     ): Int {
-
-        Log.d("ANTI_AI_GUARD", "VPN Service Started")
-
+        Log.d("ANTI_AI_GUARD", "VPN service started")
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
-        Log.d("ANTI_AI_GUARD", "VPN Service Stopped")
+        Log.d("ANTI_AI_GUARD", "VPN service stopped")
         super.onDestroy()
     }
-}GuardVpnService.kt
+}

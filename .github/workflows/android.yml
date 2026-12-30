@@ -1,4 +1,4 @@
-name: Build ANTI AI GUARD APK
+name:Build ANTI AI GUARD Release APK
 
 on:
   workflow_dispatch:
